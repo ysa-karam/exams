@@ -1,0 +1,2669 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منظم الثانوية العامة 2026</title>
+    <style>
+      /* ==========================================================================
+           CSS VARIABLES & THEME
+           ========================================================================== */
+      :root {
+        /* Light Theme (Default) */
+        --bg-color: #f8fafc;
+        --surface-color: rgba(255, 255, 255, 0.85);
+        --surface-solid: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --primary-color: #4f46e5;
+        --primary-hover: #4338ca;
+        --secondary-color: #0ea5e9;
+        --accent-color: #8b5cf6;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --border-color: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.3);
+        --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --radius-full: 9999px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      [data-theme="dark"] {
+        --bg-color: #0f172a;
+        --surface-color: rgba(30, 41, 59, 0.85);
+        --surface-solid: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --primary-color: #6366f1;
+        --primary-hover: #818cf8;
+        --border-color: #334155;
+        --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ==========================================================================
+           RESET & TYPOGRAPHY
+           ========================================================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        line-height: 1.6;
+        transition: var(--transition);
+        overflow-x: hidden;
+        background-image:
+          radial-gradient(
+            at 0% 0%,
+            rgba(79, 70, 229, 0.1) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 100%,
+            rgba(14, 165, 233, 0.1) 0px,
+            transparent 50%
+          );
+        background-attachment: fixed;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+      button,
+      input,
+      select {
+        border: none;
+        outline: none;
+        background: none;
+        font-family: inherit;
+      }
+      button {
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      /* ==========================================================================
+           LAYOUT & NAVIGATION
+           ========================================================================== */
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: var(--surface-color);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-left: var(--glass-border);
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        height: 100vh;
+        z-index: 100;
+        box-shadow: var(--shadow-lg);
+        transition: transform 0.3s ease;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 2.5rem;
+      }
+      .brand svg {
+        width: 32px;
+        height: 32px;
+        color: var(--primary-color);
+      }
+      .brand h2 {
+        font-size: 1.25rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow-y: auto;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        color: var(--text-secondary);
+        font-weight: 500;
+        transition: var(--transition);
+      }
+      .nav-link svg {
+        width: 20px;
+        height: 20px;
+        transition: var(--transition);
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: var(--primary-color);
+        color: #ffffff;
+        box-shadow: var(--shadow-glow);
+      }
+
+      .main-content {
+        flex: 1;
+        margin-right: 280px;
+        padding: 2rem;
+        max-width: 1200px;
+        margin-left: auto;
+      }
+
+      /* Mobile Menu Button */
+      .mobile-menu-btn {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        z-index: 1000;
+        box-shadow: var(--shadow-lg);
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ==========================================================================
+           UI COMPONENTS (Cards, Buttons, Inputs)
+           ========================================================================== */
+      .card {
+        background: var(--surface-color);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: var(--glass-border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+      }
+      .btn-primary:hover {
+        box-shadow: var(--shadow-glow);
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+      }
+      .btn-outline:hover {
+        background: var(--bg-color);
+      }
+      .btn-danger {
+        background: var(--danger-color);
+        color: white;
+      }
+
+      .input-group {
+        margin-bottom: 1rem;
+      }
+      .input-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+      .input-control {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        background: var(--bg-color);
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+      .input-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .badge-success {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-color);
+      }
+      .badge-warning {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning-color);
+      }
+      .badge-danger {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger-color);
+      }
+      .badge-primary {
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--primary-color);
+      }
+
+      /* ==========================================================================
+           SECTIONS
+           ========================================================================== */
+      .section {
+        display: none;
+        animation: fadeIn 0.4s ease forwards;
+      }
+      .section.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-header {
+        margin-bottom: 2rem;
+      }
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section-desc {
+        color: var(--text-secondary);
+        font-size: 1rem;
+      }
+
+      /* --- Hero Dashboard --- */
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .greeting-area h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .date-time {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .quote-card {
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--primary-color)
+        );
+        color: white;
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        margin-bottom: 2rem;
+        font-style: italic;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+      .quote-card::after {
+        content: '"';
+        position: absolute;
+        top: -20px;
+        left: 10px;
+        font-size: 8rem;
+        opacity: 0.1;
+        line-height: 1;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+      .stat-icon.blue {
+        background: rgba(14, 165, 233, 0.1);
+        color: var(--secondary-color);
+      }
+      .stat-icon.green {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-color);
+      }
+      .stat-icon.purple {
+        background: rgba(139, 92, 246, 0.1);
+        color: var(--accent-color);
+      }
+      .stat-icon.orange {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning-color);
+      }
+      .stat-info h4 {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .stat-info p {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      /* Progress Circle */
+      .overall-progress {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 2rem 0;
+        position: relative;
+      }
+      .progress-circle {
+        position: relative;
+        width: 150px;
+        height: 150px;
+      }
+      .progress-circle svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .progress-circle circle {
+        fill: none;
+        stroke-width: 8;
+        stroke-linecap: round;
+      }
+      .progress-circle .bg {
+        stroke: var(--border-color);
+      }
+      .progress-circle .value {
+        stroke: var(--primary-color);
+        stroke-dasharray: 400;
+        stroke-dashoffset: 400;
+        transition: stroke-dashoffset 1s ease-out;
+      }
+      .progress-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+      }
+      .progress-text .num {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+      .progress-text .label {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      /* --- Study Subjects --- */
+      .search-bar {
+        position: sticky;
+        top: 1rem;
+        z-index: 10;
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        background: var(--surface-color);
+        padding: 10px;
+        border-radius: var(--radius-lg);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow-sm);
+      }
+      .search-bar input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--text-primary);
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+
+      .subjects-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .subject-card {
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .subject-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .subject-title-area {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .subject-icon {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--primary-color);
+        border-radius: 10px;
+      }
+      .subject-stats {
+        text-align: left;
+      }
+      .subject-progress-bar {
+        width: 100%;
+        height: 6px;
+        background: var(--border-color);
+        border-radius: 3px;
+        margin-top: 1rem;
+        overflow: hidden;
+      }
+      .subject-progress-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        width: 0%;
+        transition: width 0.5s ease;
+      }
+
+      .subject-content {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+      }
+      .subject-card.expanded .subject-content {
+        display: block;
+        animation: slideDown 0.3s ease forwards;
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .unit-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+      .unit-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        background: var(--surface-solid);
+      }
+      .unit-item:hover {
+        border-color: var(--primary-color);
+      }
+      .unit-item.completed {
+        background: rgba(16, 185, 129, 0.05);
+        border-color: var(--success-color);
+        opacity: 0.8;
+      }
+      .unit-item.completed span {
+        text-decoration: line-through;
+        color: var(--text-secondary);
+      }
+
+      /* Custom Checkbox */
+      .custom-checkbox {
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--border-color);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        flex-shrink: 0;
+      }
+      .unit-item.completed .custom-checkbox {
+        background: var(--success-color);
+        border-color: var(--success-color);
+        color: white;
+      }
+      .custom-checkbox svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .unit-item.completed .custom-checkbox svg {
+        opacity: 1;
+      }
+
+      /* --- Exam Center --- */
+      .exam-closest {
+        text-align: center;
+        padding: 3rem;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 68, 68, 0.05),
+          rgba(245, 158, 11, 0.05)
+        );
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--danger-color);
+      }
+      .exam-closest h3 {
+        font-size: 1.5rem;
+        color: var(--danger-color);
+        margin-bottom: 1rem;
+      }
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .time-box {
+        background: var(--surface-solid);
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        min-width: 80px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+      }
+      .time-box .num {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .time-box .label {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      .exam-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: relative;
+        margin-left: 20px;
+        padding-right: 20px;
+        border-right: 2px solid var(--border-color);
+      }
+      .exam-card {
+        position: relative;
+      }
+      .exam-card::before {
+        content: "";
+        position: absolute;
+        right: -27px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--surface-solid);
+        border: 2px solid var(--primary-color);
+        z-index: 1;
+      }
+      .exam-card.done::before {
+        background: var(--text-secondary);
+        border-color: var(--text-secondary);
+      }
+      .exam-card.today::before {
+        background: var(--danger-color);
+        border-color: var(--danger-color);
+        box-shadow: 0 0 10px var(--danger-color);
+      }
+      .exam-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .exam-date-str {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* --- Smart Advisor & Review --- */
+      .advisor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+      .advisor-card {
+        border-top: 4px solid var(--primary-color);
+      }
+      .review-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .review-subject-group {
+        margin-bottom: 1.5rem;
+      }
+      .review-subject-title {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: var(--primary-color);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 5px;
+      }
+
+      /* Empty States */
+      .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-secondary);
+      }
+      .empty-state svg {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      /* --- Goals & Planner --- */
+      .tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+        overflow-x: auto;
+      }
+      .tab-btn {
+        padding: 8px 16px;
+        border-radius: var(--radius-full);
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+      .tab-btn.active {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .add-form {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .add-form input {
+        flex: 1;
+      }
+
+      .task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--surface-solid);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+      }
+      .task-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .task-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .task-actions button {
+        color: var(--text-secondary);
+        padding: 5px;
+        border-radius: 4px;
+      }
+      .task-actions button:hover {
+        background: var(--bg-color);
+        color: var(--danger-color);
+      }
+      .priority-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .prio-high {
+        background: var(--danger-color);
+      }
+      .prio-med {
+        background: var(--warning-color);
+      }
+      .prio-low {
+        background: var(--success-color);
+      }
+
+      /* --- Statistics --- */
+      .chart-container {
+        background: var(--surface-solid);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+        margin-bottom: 2rem;
+        height: 350px;
+        position: relative;
+      }
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* --- Calendar --- */
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        text-align: center;
+      }
+      .cal-day-name {
+        font-weight: bold;
+        color: var(--text-secondary);
+        padding: 10px 0;
+      }
+      .cal-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        cursor: pointer;
+        position: relative;
+      }
+      .cal-day:hover {
+        border-color: var(--primary-color);
+      }
+      .cal-day.empty {
+        visibility: hidden;
+      }
+      .cal-day.today {
+        background: var(--primary-color);
+        color: white;
+        font-weight: bold;
+      }
+      .cal-day.exam {
+        border: 2px solid var(--danger-color);
+      }
+      .cal-day.exam::after {
+        content: "";
+        position: absolute;
+        bottom: 5px;
+        width: 6px;
+        height: 6px;
+        background: var(--danger-color);
+        border-radius: 50%;
+      }
+
+      /* --- Achievements --- */
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1.5rem;
+        text-align: center;
+      }
+      .badge-card {
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        background: var(--surface-solid);
+        filter: grayscale(1);
+        opacity: 0.5;
+        transition: var(--transition);
+      }
+      .badge-card.unlocked {
+        filter: grayscale(0);
+        opacity: 1;
+        border-color: var(--warning-color);
+        background: linear-gradient(
+          135deg,
+          rgba(245, 158, 11, 0.1),
+          transparent
+        );
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.2);
+      }
+      .badge-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      .badge-title {
+        font-weight: bold;
+        font-size: 0.9rem;
+      }
+
+      /* --- Settings & Backup --- */
+      .settings-group {
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 2rem;
+      }
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+      }
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--border-color);
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: var(--primary-color);
+      }
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      /* Toast Notifications */
+      #toast-container {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .toast {
+        background: var(--surface-solid);
+        color: var(--text-primary);
+        padding: 12px 20px;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        border-right: 4px solid var(--primary-color);
+        animation:
+          slideInLeft 0.3s ease,
+          fadeOut 0.5s ease 2.5s forwards;
+      }
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.active {
+        display: flex;
+      }
+      .modal {
+        background: var(--surface-solid);
+        padding: 2rem;
+        border-radius: var(--radius-lg);
+        width: 90%;
+        max-width: 500px;
+        box-shadow: var(--shadow-lg);
+        animation: slideUp 0.3s ease;
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      .modal-close {
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* ==========================================================================
+           RESPONSIVE & PRINT
+           ========================================================================== */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(100%);
+          width: 250px;
+        }
+        .sidebar.active {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-right: 0;
+          padding: 1rem;
+        }
+        .mobile-menu-btn {
+          display: flex;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .tabs {
+          overflow-x: scroll;
+          white-space: nowrap;
+        }
+      }
+
+      @media print {
+        .sidebar,
+        .mobile-menu-btn,
+        .search-bar,
+        .tabs,
+        .add-form,
+        .btn,
+        .nav-links {
+          display: none !important;
+        }
+        .main-content {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .card {
+          box-shadow: none !important;
+          border: 1px solid #ccc !important;
+          break-inside: avoid;
+        }
+        body {
+          background: white !important;
+          color: black !important;
+        }
+        .subject-content {
+          display: block !important;
+        }
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* Utility classes */
+      .flex {
+        display: flex;
+      }
+      .items-center {
+        align-items: center;
+      }
+      .gap-2 {
+        gap: 0.5rem;
+      }
+      .mt-4 {
+        margin-top: 1rem;
+      }
+      .mb-2 {
+        margin-bottom: 0.5rem;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .text-sm {
+        font-size: 0.875rem;
+      }
+      .text-muted {
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <nav class="sidebar" id="sidebar">
+        <div class="brand">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 2l10 6.5v7L12 22 2 15.5v-7L12 2z" />
+            <path d="M12 22v-6.5" />
+            <path d="M22 8.5l-10 7-10-7" />
+            <path d="M2 15.5l10-7 10 7" />
+          </svg>
+          <h2>منظم الثانوية</h2>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link active" data-target="dashboard">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            لوحة القيادة
+          </a>
+          <a href="#" class="nav-link" data-target="subjects">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path
+                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+              />
+            </svg>
+            المواد الدراسية
+          </a>
+          <a href="#" class="nav-link" data-target="exams">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            مركز الامتحانات
+          </a>
+          <a href="#" class="nav-link" data-target="review">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            مركز المراجعة
+          </a>
+          <a href="#" class="nav-link" data-target="planner">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            المهام والأهداف
+          </a>
+          <a href="#" class="nav-link" data-target="stats">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            الإحصائيات
+          </a>
+          <a href="#" class="nav-link" data-target="calendar">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            التقويم
+          </a>
+          <a href="#" class="nav-link" data-target="achievements">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="8" r="7" />
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+            </svg>
+            الإنجازات
+          </a>
+          <a href="#" class="nav-link" data-target="settings">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            الإعدادات
+          </a>
+        </div>
+      </nav>
+
+      <main class="main-content">
+        <section id="dashboard" class="section active">
+          <div class="hero-top">
+            <div class="greeting-area">
+              <h1 id="greeting-text">مرحبًا بك في رحلة نجاحك</h1>
+              <div class="date-time">
+                <span id="live-date">...</span> |
+                <span id="live-clock">...</span>
+              </div>
+            </div>
+            <div class="overall-progress">
+              <div class="progress-circle">
+                <svg>
+                  <circle class="bg" cx="75" cy="75" r="65"></circle>
+                  <circle
+                    class="value"
+                    id="overall-svg-circle"
+                    cx="75"
+                    cy="75"
+                    r="65"
+                  ></circle>
+                </svg>
+                <div class="progress-text">
+                  <div class="num" id="overall-pct">0%</div>
+                  <div class="label">الإنجاز الكلي</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-card" id="daily-quote">
+            "النجاح لا يأتي بالصدفة، بل هو نتاج العمل الشاق والمثابرة والتعلم من
+            الأخطاء."
+          </div>
+
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <div class="stat-icon blue">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="24"
+                  height="24"
+                >
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path
+                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                  />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h4>إجمالي الوحدات</h4>
+                <p id="stat-total">51</p>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon green">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="24"
+                  height="24"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h4>المنجز</h4>
+                <p id="stat-done">0</p>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon orange">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="24"
+                  height="24"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h4>المتبقي</h4>
+                <p id="stat-rem">51</p>
+              </div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon purple">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="24"
+                  height="24"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h4>نسبة الإنجاز</h4>
+                <p id="stat-pct">0%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header mt-4">
+            <h2 class="section-title">المستشار الذكي 🤖</h2>
+            <p class="section-desc">
+              توصيات مخصصة بناءً على تقدمك ومواعيد الامتحانات.
+            </p>
+          </div>
+          <div class="advisor-grid" id="advisor-container"></div>
+        </section>
+
+        <section id="subjects" class="section">
+          <div class="section-header">
+            <h2 class="section-title">التقدم الدراسي 📚</h2>
+            <p class="section-desc">تتبع إنجازك في كل مادة بالتفصيل.</p>
+          </div>
+
+          <div class="search-bar">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="20"
+              height="20"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="ابحث عن مادة، فصل، أو وحدة..."
+            />
+          </div>
+
+          <div class="subjects-grid" id="subjects-container"></div>
+        </section>
+
+        <section id="exams" class="section">
+          <div class="section-header">
+            <h2 class="section-title">مركز الامتحانات ⏳</h2>
+            <p class="section-desc">العد التنازلي والجدول الزمني للامتحانات.</p>
+          </div>
+
+          <div class="card exam-closest" id="closest-exam-card">
+            <h3>الامتحان القادم: <span id="closest-exam-name">...</span></h3>
+            <div class="countdown">
+              <div class="time-box">
+                <span class="num" id="cd-days">0</span
+                ><span class="label">يوم</span>
+              </div>
+              <div class="time-box">
+                <span class="num" id="cd-hours">0</span
+                ><span class="label">ساعة</span>
+              </div>
+              <div class="time-box">
+                <span class="num" id="cd-mins">0</span
+                ><span class="label">دقيقة</span>
+              </div>
+              <div class="time-box">
+                <span class="num" id="cd-secs">0</span
+                ><span class="label">ثانية</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-2">الجدول الزمني</h3>
+            <div class="exam-timeline" id="exam-timeline-container"></div>
+          </div>
+        </section>
+
+        <section id="review" class="section">
+          <div class="section-header">
+            <h2 class="section-title">ما الذي أحتاج إلى مراجعته؟ 🔄</h2>
+            <p class="section-desc">الوحدات والفصول التي لم تكتمل بعد.</p>
+          </div>
+          <div class="card">
+            <div id="review-container" class="review-list"></div>
+          </div>
+        </section>
+
+        <section id="planner" class="section">
+          <div class="section-header">
+            <h2 class="section-title">الأهداف والمهام 🎯</h2>
+            <p class="section-desc">نظم وقتك وحدد أهدافك اليومية والأسبوعية.</p>
+          </div>
+
+          <div class="card">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="daily">
+                أهداف يومية
+              </button>
+              <button class="tab-btn" data-tab="weekly">أهداف أسبوعية</button>
+              <button class="tab-btn" data-tab="monthly">أهداف شهرية</button>
+              <button class="tab-btn" data-tab="tasks">المهام (Planner)</button>
+            </div>
+
+            <div class="add-form">
+              <input
+                type="text"
+                id="task-input"
+                class="input-control"
+                placeholder="أضف هدفاً أو مهمة جديدة..."
+              />
+              <select
+                id="task-priority"
+                class="input-control"
+                style="width: auto"
+              >
+                <option value="high">أولوية عالية</option>
+                <option value="med">أولوية متوسطة</option>
+                <option value="low">أولوية منخفضة</option>
+              </select>
+              <button class="btn btn-primary" id="btn-add-task">إضافة</button>
+            </div>
+
+            <div class="task-list" id="task-list-container"></div>
+          </div>
+        </section>
+
+        <section id="stats" class="section">
+          <div class="section-header">
+            <h2 class="section-title">الإحصائيات والتحليل 📊</h2>
+            <p class="section-desc">نظرة بصرية على أداءك.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="chart-container">
+              <h3 class="mb-2 text-center">إنجاز المواد</h3>
+              <canvas id="barChart"></canvas>
+            </div>
+            <div class="chart-container">
+              <h3 class="mb-2 text-center">المكتمل مقابل المتبقي</h3>
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="calendar" class="section">
+          <div class="section-header">
+            <h2 class="section-title">التقويم 📅</h2>
+            <p class="section-desc">مواعيد هامة وأيام الدراسة.</p>
+          </div>
+          <div class="card">
+            <div class="calendar-header">
+              <button class="btn btn-outline" id="prev-month">&lt;</button>
+              <h3 id="calendar-month-year">...</h3>
+              <button class="btn btn-outline" id="next-month">&gt;</button>
+            </div>
+            <div class="calendar-grid">
+              <div class="cal-day-name">أحد</div>
+              <div class="cal-day-name">إثنين</div>
+              <div class="cal-day-name">ثلاثاء</div>
+              <div class="cal-day-name">أربعاء</div>
+              <div class="cal-day-name">خميس</div>
+              <div class="cal-day-name">جمعة</div>
+              <div class="cal-day-name">سبت</div>
+            </div>
+            <div class="calendar-grid" id="calendar-days"></div>
+          </div>
+        </section>
+
+        <section id="achievements" class="section">
+          <div class="section-header">
+            <h2 class="section-title">الإنجازات 🏆</h2>
+            <p class="section-desc">شارات تحصل عليها عند تقدمك في المذاكرة.</p>
+          </div>
+          <div class="achievements-grid" id="achievements-container"></div>
+        </section>
+
+        <section id="settings" class="section">
+          <div class="section-header">
+            <h2 class="section-title">الإعدادات والنسخ الاحتياطي ⚙️</h2>
+          </div>
+
+          <div class="card mb-2">
+            <div
+              class="settings-group flex items-center justify-between"
+              style="border: none; margin: 0; padding: 0"
+            >
+              <div>
+                <h3>الوضع الليلي</h3>
+                <p class="text-sm text-muted">
+                  تفعيل الواجهة الداكنة المريحة للعين.
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="theme-toggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card mb-2">
+            <h3 class="mb-2">النسخ الاحتياطي للبيانات</h3>
+            <p class="text-sm text-muted mb-2">
+              حفظ واسترجاع بياناتك لضمان عدم ضياعها.
+            </p>
+            <div class="flex gap-2 flex-wrap">
+              <button class="btn btn-primary" id="btn-export">
+                تصدير البيانات JSON
+              </button>
+              <label class="btn btn-outline" style="cursor: pointer">
+                استيراد البيانات JSON
+                <input
+                  type="file"
+                  id="btn-import"
+                  accept=".json"
+                  style="display: none"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-2 text-danger">منطقة الخطر</h3>
+            <p class="text-sm text-muted mb-2">
+              مسح جميع البيانات والبدء من جديد. لا يمكن التراجع.
+            </p>
+            <button class="btn btn-danger" id="btn-reset">
+              إعادة ضبط التطبيق
+            </button>
+          </div>
+
+          <div class="card mt-4">
+            <h3 class="mb-2">التقارير</h3>
+            <button class="btn btn-outline" onclick="window.print()">
+              🖨️ طباعة تقرير التقدم
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="mobile-menu-btn" id="mobile-toggle">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        width="24"
+        height="24"
+      >
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+      /**
+       * منظم الثانوية العامة 2026 - Core Application Logic
+       */
+
+      // --- 1. DATA MODELS ---
+      const SUBJECTS_DATA = [
+        { id: "physics", name: "الفيزياء", units: 8, icon: "⚡" },
+        { id: "chemistry", name: "الكيمياء", units: 5, icon: "🧪" },
+        { id: "biology", name: "الأحياء", units: 5, icon: "🧬" },
+        {
+          id: "english",
+          name: "اللغة الإنجليزية",
+          units: 12,
+          icon: "🔤",
+          prefix: "وحدة",
+        },
+        { id: "geology", name: "الجيولوجيا", units: 3, icon: "🌍" },
+        {
+          id: "french",
+          name: "اللغة الفرنسية",
+          units: 4,
+          icon: "🗼",
+          prefix: "وحدة",
+        },
+        {
+          id: "arabic",
+          name: "اللغة العربية",
+          units: 14,
+          icon: "📖",
+          customNames: [
+            "النحو 1",
+            "النحو 2",
+            "النحو 3",
+            "النحو 4",
+            "الأدب 1",
+            "الأدب 2",
+            "البلاغة 1",
+            "البلاغة 2",
+            "النصوص 1",
+            "النصوص 2",
+            "القراءة 1",
+            "القراءة 2",
+            "القصة 1",
+            "القصة 2",
+          ],
+        },
+      ];
+
+      const EXAMS_DATA = [
+        {
+          id: "religion",
+          name: "التربية الدينية والتربية الوطنية",
+          date: "2026-06-21T09:00:00",
+        },
+        { id: "french", name: "اللغة الفرنسية", date: "2026-06-23T09:00:00" },
+        { id: "arabic", name: "اللغة العربية", date: "2026-06-28T09:00:00" },
+        { id: "chemistry", name: "الكيمياء", date: "2026-07-02T09:00:00" },
+        {
+          id: "english",
+          name: "اللغة الإنجليزية",
+          date: "2026-07-05T09:00:00",
+        },
+        { id: "physics", name: "الفيزياء", date: "2026-07-09T09:00:00" },
+        { id: "biology", name: "الأحياء", date: "2026-07-16T09:00:00" },
+      ];
+
+      const ACHIEVEMENTS_DATA = [
+        {
+          id: "first_unit",
+          title: "البداية!",
+          desc: "أول وحدة مكتملة",
+          icon: "🏅",
+          req: 1,
+        },
+        {
+          id: "ten_units",
+          title: "مستمر!",
+          desc: "إنهاء 10 وحدات",
+          icon: "🔥",
+          req: 10,
+        },
+        {
+          id: "twenty_five",
+          title: "نصف الطريق!",
+          desc: "إنهاء 25 وحدة",
+          icon: "⭐",
+          req: 25,
+        },
+        {
+          id: "full_subject",
+          title: "خبير مادة!",
+          desc: "إنهاء مادة كاملة",
+          icon: "📚",
+          req: "subject",
+        },
+        {
+          id: "all_done",
+          title: "الأسطورة!",
+          desc: "إنهاء جميع المواد",
+          icon: "👑",
+          req: 51,
+        },
+      ];
+
+      // --- 2. STATE MANAGEMENT ---
+      class Store {
+        constructor() {
+          this.key = "thanaweya_app_data";
+          this.state = this.load();
+          this.initMissingState();
+        }
+
+        initMissingState() {
+          let modified = false;
+          if (!this.state.progress) {
+            this.state.progress = {};
+            modified = true;
+          }
+          SUBJECTS_DATA.forEach((sub) => {
+            if (!this.state.progress[sub.id]) {
+              this.state.progress[sub.id] = Array(sub.units).fill(false);
+              modified = true;
+            }
+          });
+          if (!this.state.tasks) {
+            this.state.tasks = [];
+            modified = true;
+          }
+          if (!this.state.achievements) {
+            this.state.achievements = [];
+            modified = true;
+          }
+          if (!this.state.theme) {
+            this.state.theme = "light";
+            modified = true;
+          }
+          if (modified) this.save();
+        }
+
+        load() {
+          const data = localStorage.getItem(this.key);
+          return data ? JSON.parse(data) : {};
+        }
+
+        save() {
+          localStorage.setItem(this.key, JSON.stringify(this.state));
+        }
+
+        toggleUnit(subjectId, unitIndex) {
+          this.state.progress[subjectId][unitIndex] =
+            !this.state.progress[subjectId][unitIndex];
+          this.save();
+          return this.state.progress[subjectId][unitIndex];
+        }
+
+        getStats() {
+          let total = 0;
+          let done = 0;
+          const subjectStats = {};
+
+          SUBJECTS_DATA.forEach((sub) => {
+            const subTotal = sub.units;
+            const subDone = this.state.progress[sub.id].filter(Boolean).length;
+            total += subTotal;
+            done += subDone;
+            subjectStats[sub.id] = {
+              total: subTotal,
+              done: subDone,
+              pct: Math.round((subDone / subTotal) * 100),
+            };
+          });
+
+          return {
+            total,
+            done,
+            rem: total - done,
+            pct: Math.round((done / total) * 100) || 0,
+            subjectStats,
+          };
+        }
+      }
+      const appStore = new Store();
+
+      // --- 3. UTILITIES ---
+      const UI = {
+        toast(msg, type = "success") {
+          const container = document.getElementById("toast-container");
+          const el = document.createElement("div");
+          el.className = `toast`;
+          if (type === "error")
+            el.style.borderRightColor = "var(--danger-color)";
+          el.innerHTML = msg;
+          container.appendChild(el);
+          setTimeout(() => el.remove(), 3000);
+        },
+        formatDate(dateObj) {
+          return new Intl.DateTimeFormat("ar-EG", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }).format(dateObj);
+        },
+      };
+
+      // --- 4. CORE APP CONTROLLER ---
+      class App {
+        constructor() {
+          this.activeTab = "tasks";
+          this.calendarDate = new Date(2026, 5, 19); // Default near our timeline context June 2026
+          this.init();
+        }
+
+        init() {
+          this.bindNavigation();
+          this.bindTheme();
+          this.initDashboard();
+          this.renderSubjects();
+          this.initExams();
+          this.renderReviewCenter();
+          this.initPlanner();
+          this.checkAchievements();
+          this.renderAchievements();
+          this.initSettings();
+
+          // Live clock
+          setInterval(() => this.updateClock(), 1000);
+          this.updateClock();
+
+          // Initial Chart Draw (delay slightly for DOM rendering)
+          setTimeout(() => this.drawCharts(), 500);
+        }
+
+        // --- NAVIGATION ---
+        bindNavigation() {
+          const links = document.querySelectorAll(".nav-link");
+          const sections = document.querySelectorAll(".section");
+          const sidebar = document.getElementById("sidebar");
+          const mobileToggle = document.getElementById("mobile-toggle");
+
+          links.forEach((link) => {
+            link.addEventListener("click", (e) => {
+              e.preventDefault();
+              links.forEach((l) => l.classList.remove("active"));
+              link.classList.add("active");
+
+              const targetId = link.getAttribute("data-target");
+              sections.forEach((sec) => sec.classList.remove("active"));
+              document.getElementById(targetId).classList.add("active");
+
+              if (window.innerWidth <= 768) {
+                sidebar.classList.remove("active");
+              }
+
+              if (targetId === "stats") this.drawCharts();
+              if (targetId === "calendar") this.renderCalendar();
+            });
+          });
+
+          mobileToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("active");
+          });
+
+          // Search
+          document
+            .getElementById("search-input")
+            .addEventListener("input", (e) => {
+              const q = e.target.value.toLowerCase();
+              document.querySelectorAll(".subject-card").forEach((card) => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(q) ? "block" : "none";
+              });
+            });
+        }
+
+        // --- THEME ---
+        bindTheme() {
+          const toggle = document.getElementById("theme-toggle");
+          if (appStore.state.theme === "dark") {
+            document.body.setAttribute("data-theme", "dark");
+            toggle.checked = true;
+          }
+          toggle.addEventListener("change", (e) => {
+            const theme = e.target.checked ? "dark" : "light";
+            document.body.setAttribute("data-theme", theme);
+            appStore.state.theme = theme;
+            appStore.save();
+          });
+        }
+
+        // --- DASHBOARD ---
+        updateClock() {
+          const now = new Date();
+          document.getElementById("live-date").innerText = UI.formatDate(now);
+          document.getElementById("live-clock").innerText =
+            now.toLocaleTimeString("ar-EG");
+        }
+
+        updateDashboardStats() {
+          const stats = appStore.getStats();
+          document.getElementById("stat-total").innerText = stats.total;
+          document.getElementById("stat-done").innerText = stats.done;
+          document.getElementById("stat-rem").innerText = stats.rem;
+          document.getElementById("stat-pct").innerText = stats.pct + "%";
+
+          // SVG Circle
+          const circle = document.getElementById("overall-svg-circle");
+          const pctLabel = document.getElementById("overall-pct");
+          const offset = 400 - (400 * stats.pct) / 100;
+          circle.style.strokeDashoffset = offset;
+          pctLabel.innerText = stats.pct + "%";
+
+          this.generateSmartAdvice(stats);
+        }
+
+        initDashboard() {
+          this.updateDashboardStats();
+        }
+
+        generateSmartAdvice(stats) {
+          const container = document.getElementById("advisor-container");
+          container.innerHTML = "";
+          const advice = [];
+
+          if (stats.pct > 80)
+            advice.push({
+              title: "أداء ممتاز!",
+              text: "أنت تسير بشكل ممتاز، استمر على هذا المنوال.",
+              type: "success",
+            });
+          else if (stats.pct < 30)
+            advice.push({
+              title: "تنبيه!",
+              text: "معدل إنجازك منخفض، حاول زيادة ساعات المذاكرة.",
+              type: "danger",
+            });
+
+          // Find closest exam
+          const now = new Date();
+          const upcoming = EXAMS_DATA.map((e) => ({
+            ...e,
+            d: new Date(e.date),
+          }))
+            .filter((e) => e.d > now)
+            .sort((a, b) => a.d - b.d);
+          if (upcoming.length > 0) {
+            const daysTo = Math.floor(
+              (upcoming[0].d - now) / (1000 * 60 * 60 * 24),
+            );
+            if (daysTo < 7)
+              advice.push({
+                title: "امتحان قريب جداً",
+                text: `أقل من أسبوع على امتحان ${upcoming[0].name}! ركز على المراجعة.`,
+                type: "warning",
+              });
+          }
+
+          // Low subject
+          let lowest = null;
+          let lowestPct = 100;
+          for (const [id, s] of Object.entries(stats.subjectStats)) {
+            if (s.pct < lowestPct) {
+              lowestPct = s.pct;
+              lowest = SUBJECTS_DATA.find((x) => x.id === id).name;
+            }
+          }
+          if (lowest && lowestPct < 50) {
+            advice.push({
+              title: "تحتاج تركيز",
+              text: `تقدمك في مادة ${lowest} منخفض (${lowestPct}%). ركز عليها اليوم.`,
+              type: "primary",
+            });
+          }
+
+          if (advice.length === 0)
+            advice.push({
+              title: "يوم جديد",
+              text: "نظم جدولك وابدأ المذاكرة.",
+              type: "primary",
+            });
+
+          advice.forEach((a) => {
+            container.innerHTML += `
+                        <div class="card advisor-card" style="border-top-color: var(--${a.type}-color)">
+                            <h4 style="color: var(--${a.type}-color); margin-bottom: 5px;">${a.title}</h4>
+                            <p class="text-sm text-muted">${a.text}</p>
+                        </div>
+                    `;
+          });
+        }
+
+        // --- SUBJECTS ---
+        renderSubjects() {
+          const container = document.getElementById("subjects-container");
+          container.innerHTML = "";
+          const stats = appStore.getStats();
+
+          SUBJECTS_DATA.forEach((sub) => {
+            const subStat = stats.subjectStats[sub.id];
+            const card = document.createElement("div");
+            card.className = "card subject-card";
+
+            let unitsHtml = "";
+            for (let i = 0; i < sub.units; i++) {
+              const isDone = appStore.state.progress[sub.id][i];
+              const unitName = sub.customNames
+                ? sub.customNames[i]
+                : `${sub.prefix || "فصل"} ${i + 1}`;
+              unitsHtml += `
+                            <div class="unit-item ${isDone ? "completed" : ""}" data-sub="${sub.id}" data-idx="${i}">
+                                <div class="custom-checkbox">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <span>${unitName}</span>
+                            </div>
+                        `;
+            }
+
+            card.innerHTML = `
+                        <div class="subject-header">
+                            <div class="subject-title-area">
+                                <div class="subject-icon">${sub.icon}</div>
+                                <div>
+                                    <h3>${sub.name}</h3>
+                                    <p class="text-sm text-muted">${subStat.done} / ${subStat.total} مكتمل</p>
+                                </div>
+                            </div>
+                            <div class="badge badge-primary">${subStat.pct}%</div>
+                        </div>
+                        <div class="subject-progress-bar"><div class="subject-progress-fill" style="width: ${subStat.pct}%"></div></div>
+                        <div class="subject-content">
+                            <div class="unit-list">${unitsHtml}</div>
+                        </div>
+                    `;
+
+            // Accordion toggle
+            card
+              .querySelector(".subject-header")
+              .addEventListener("click", () => {
+                const expanded = document.querySelector(
+                  ".subject-card.expanded",
+                );
+                if (expanded && expanded !== card)
+                  expanded.classList.remove("expanded");
+                card.classList.toggle("expanded");
+              });
+
+            // Checkbox toggle
+            card.querySelectorAll(".unit-item").forEach((item) => {
+              item.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const subId = item.getAttribute("data-sub");
+                const idx = parseInt(item.getAttribute("data-idx"));
+                const newState = appStore.toggleUnit(subId, idx);
+                if (newState) {
+                  item.classList.add("completed");
+                  UI.toast("تم إنجاز الوحدة بنجاح! 🎉");
+                } else {
+                  item.classList.remove("completed");
+                }
+                this.updateDashboardStats();
+                this.renderReviewCenter();
+                this.checkAchievements();
+
+                // Update local card stats
+                const freshStats = appStore.getStats().subjectStats[subId];
+                card.querySelector(".text-muted").innerText =
+                  `${freshStats.done} / ${freshStats.total} مكتمل`;
+                card.querySelector(".badge").innerText = `${freshStats.pct}%`;
+                card.querySelector(".subject-progress-fill").style.width =
+                  `${freshStats.pct}%`;
+                if (
+                  document.getElementById("stats").classList.contains("active")
+                )
+                  this.drawCharts();
+              });
+            });
+
+            container.appendChild(card);
+          });
+        }
+
+        // --- EXAM CENTER ---
+        initExams() {
+          const timeline = document.getElementById("exam-timeline-container");
+          timeline.innerHTML = "";
+          const now = new Date();
+
+          // Sort exams by date
+          const sortedExams = [...EXAMS_DATA]
+            .map((e) => ({ ...e, dObj: new Date(e.date) }))
+            .sort((a, b) => a.dObj - b.dObj);
+
+          let closest = null;
+
+          sortedExams.forEach((exam) => {
+            const isDone = exam.dObj < now;
+            let badge = "";
+            if (isDone)
+              badge = '<span class="badge badge-success">انتهى</span>';
+            else {
+              if (!closest) closest = exam;
+              const diffDays = Math.floor(
+                (exam.dObj - now) / (1000 * 60 * 60 * 24),
+              );
+              if (diffDays === 0)
+                badge = '<span class="badge badge-danger">اليوم</span>';
+              else if (diffDays === 1)
+                badge = '<span class="badge badge-danger">غدًا</span>';
+              else if (diffDays <= 7)
+                badge = '<span class="badge badge-warning">قريب</span>';
+              else badge = '<span class="badge badge-primary">وقت كافٍ</span>';
+            }
+
+            timeline.innerHTML += `
+                        <div class="exam-card ${isDone ? "done" : ""} ${exam === closest ? "today" : ""}">
+                            <div class="exam-details">
+                                <div>
+                                    <h4>${exam.name}</h4>
+                                    <div class="exam-date-str">${UI.formatDate(exam.dObj)}</div>
+                                </div>
+                                ${badge}
+                            </div>
+                        </div>
+                    `;
+          });
+
+          if (closest) {
+            document.getElementById("closest-exam-name").innerText =
+              closest.name;
+            this.closestExamDate = closest.dObj;
+            this.updateExamCountdown();
+            if (!this.examInterval)
+              this.examInterval = setInterval(
+                () => this.updateExamCountdown(),
+                1000,
+              );
+          } else {
+            document.getElementById("closest-exam-card").innerHTML =
+              "<h3>انتهت جميع الامتحانات! بالتوفيق 🎉</h3>";
+          }
+        }
+
+        updateExamCountdown() {
+          if (!this.closestExamDate) return;
+          const diff = this.closestExamDate - new Date();
+          if (diff <= 0) {
+            this.initExams(); // refresh
+            return;
+          }
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const m = Math.floor((diff / 1000 / 60) % 60);
+          const s = Math.floor((diff / 1000) % 60);
+
+          document.getElementById("cd-days").innerText = d;
+          document.getElementById("cd-hours").innerText = h;
+          document.getElementById("cd-mins").innerText = m;
+          document.getElementById("cd-secs").innerText = s;
+        }
+
+        // --- REVIEW CENTER ---
+        renderReviewCenter() {
+          const container = document.getElementById("review-container");
+          container.innerHTML = "";
+          let hasItems = false;
+
+          SUBJECTS_DATA.forEach((sub) => {
+            const uncompleted = [];
+            appStore.state.progress[sub.id].forEach((done, i) => {
+              if (!done)
+                uncompleted.push(
+                  sub.customNames
+                    ? sub.customNames[i]
+                    : `${sub.prefix || "فصل"} ${i + 1}`,
+                );
+            });
+
+            if (uncompleted.length > 0) {
+              hasItems = true;
+              container.innerHTML += `
+                            <div class="review-subject-group">
+                                <div class="review-subject-title">${sub.icon} ${sub.name} (${uncompleted.length} متبقي)</div>
+                                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                                    ${uncompleted.map((u) => `<span class="badge badge-warning" style="background: var(--surface-solid); border: 1px solid var(--border-color); color: var(--text-primary); font-weight: normal;">${u}</span>`).join("")}
+                                </div>
+                            </div>
+                        `;
+            }
+          });
+
+          if (!hasItems) {
+            container.innerHTML = `<div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h3>رائع!</h3><p>لا يوجد شيء يحتاج إلى مراجعة. لقد أتممت كل شيء!</p>
+                    </div>`;
+          }
+        }
+
+        // --- PLANNER / GOALS ---
+        initPlanner() {
+          const tabs = document.querySelectorAll(".tab-btn");
+          tabs.forEach((t) =>
+            t.addEventListener("click", (e) => {
+              tabs.forEach((btn) => btn.classList.remove("active"));
+              e.target.classList.add("active");
+              this.activeTab = e.target.getAttribute("data-tab");
+              this.renderTasks();
+            }),
+          );
+
+          document
+            .getElementById("btn-add-task")
+            .addEventListener("click", () => {
+              const input = document.getElementById("task-input");
+              const prio = document.getElementById("task-priority").value;
+              const text = input.value.trim();
+              if (!text) return;
+
+              appStore.state.tasks.push({
+                id: Date.now(),
+                text,
+                priority: prio,
+                tab: this.activeTab,
+                done: false,
+              });
+              appStore.save();
+              input.value = "";
+              this.renderTasks();
+              UI.toast("تمت الإضافة");
+            });
+
+          this.renderTasks();
+        }
+
+        renderTasks() {
+          const container = document.getElementById("task-list-container");
+          container.innerHTML = "";
+          const filtered = appStore.state.tasks.filter(
+            (t) => t.tab === this.activeTab,
+          );
+
+          if (filtered.length === 0) {
+            container.innerHTML = `<div class="empty-state"><p>لا توجد مهام هنا. أضف واحدة جديدة!</p></div>`;
+            return;
+          }
+
+          filtered.forEach((task) => {
+            const el = document.createElement("div");
+            el.className = "task-item";
+            if (task.done) el.style.opacity = "0.6";
+
+            el.innerHTML = `
+                        <div class="task-left">
+                            <div class="custom-checkbox ${task.done ? "bg-success" : ""}" style="background: ${task.done ? "var(--success-color)" : "transparent"}; border-color: ${task.done ? "var(--success-color)" : "var(--border-color)"};">
+                                <svg style="opacity: ${task.done ? 1 : 0}; color: white;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="priority-indicator prio-${task.priority}"></div>
+                            <span style="text-decoration: ${task.done ? "line-through" : "none"}">${task.text}</span>
+                        </div>
+                        <div class="task-actions">
+                            <button class="del-btn" data-id="${task.id}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                        </div>
+                    `;
+
+            el.querySelector(".custom-checkbox").addEventListener(
+              "click",
+              () => {
+                task.done = !task.done;
+                appStore.save();
+                this.renderTasks();
+              },
+            );
+
+            el.querySelector(".del-btn").addEventListener("click", () => {
+              appStore.state.tasks = appStore.state.tasks.filter(
+                (t) => t.id !== task.id,
+              );
+              appStore.save();
+              this.renderTasks();
+            });
+
+            container.appendChild(el);
+          });
+        }
+
+        // --- STATISTICS (CANVAS) ---
+        drawCharts() {
+          const stats = appStore.getStats();
+
+          // Bar Chart
+          const barCanvas = document.getElementById("barChart");
+          this.drawBarChart(barCanvas, stats.subjectStats);
+
+          // Pie Chart
+          const pieCanvas = document.getElementById("pieChart");
+          this.drawPieChart(pieCanvas, stats.done, stats.rem);
+        }
+
+        drawBarChart(canvas, subjectStats) {
+          const ctx = canvas.getContext("2d");
+          const p = canvas.parentNode;
+          canvas.width = p.clientWidth - 40;
+          canvas.height = p.clientHeight - 60;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          const keys = Object.keys(subjectStats);
+          const barWidth = Math.min(40, canvas.width / keys.length - 20);
+          const maxVal = 100; // percentages
+          const heightScale = (canvas.height - 40) / maxVal;
+
+          ctx.font = "12px sans-serif";
+          ctx.textAlign = "center";
+
+          keys.forEach((key, i) => {
+            const data = subjectStats[key];
+            const x =
+              20 +
+              i * (canvas.width / keys.length) +
+              canvas.width / keys.length / 2;
+            const barHeight = data.pct * heightScale;
+            const y = canvas.height - 20 - barHeight;
+
+            // Draw Background bar
+            ctx.fillStyle =
+              appStore.state.theme === "dark" ? "#334155" : "#e2e8f0";
+            ctx.fillRect(
+              x - barWidth / 2,
+              canvas.height - 20 - 100 * heightScale,
+              barWidth,
+              100 * heightScale,
+            );
+
+            // Draw Value bar
+            const gradient = ctx.createLinearGradient(
+              0,
+              y,
+              0,
+              canvas.height - 20,
+            );
+            gradient.addColorStop(0, "#4f46e5");
+            gradient.addColorStop(1, "#0ea5e9");
+            ctx.fillStyle = gradient;
+            // rounded top logic approximation
+            ctx.beginPath();
+            ctx.roundRect(
+              x - barWidth / 2,
+              y,
+              barWidth,
+              barHeight,
+              [5, 5, 0, 0],
+            );
+            ctx.fill();
+
+            // Text
+            ctx.fillStyle =
+              appStore.state.theme === "dark" ? "#94a3b8" : "#64748b";
+            ctx.fillText(
+              SUBJECTS_DATA.find((s) => s.id === key).name.split(" ")[0],
+              x,
+              canvas.height - 5,
+            );
+            ctx.fillText(data.pct + "%", x, y - 5);
+          });
+        }
+
+        drawPieChart(canvas, done, rem) {
+          const ctx = canvas.getContext("2d");
+          const p = canvas.parentNode;
+          canvas.width = p.clientWidth - 40;
+          canvas.height = p.clientHeight - 60;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2;
+          const radius = Math.min(cx, cy) - 20;
+          const total = done + rem;
+          if (total === 0) return;
+
+          const doneAngle = (done / total) * 2 * Math.PI;
+
+          // Done Slice
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + doneAngle);
+          ctx.fillStyle = "#10b981";
+          ctx.fill();
+
+          // Rem Slice
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, -Math.PI / 2 + doneAngle, 1.5 * Math.PI);
+          ctx.fillStyle =
+            appStore.state.theme === "dark" ? "#334155" : "#e2e8f0";
+          ctx.fill();
+
+          // Inner circle (Donut)
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 0.6, 0, 2 * Math.PI);
+          ctx.fillStyle =
+            appStore.state.theme === "dark" ? "#1e293b" : "#ffffff";
+          ctx.fill();
+
+          // Text
+          ctx.fillStyle =
+            appStore.state.theme === "dark" ? "#f8fafc" : "#0f172a";
+          ctx.font = "bold 20px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(Math.round((done / total) * 100) + "%", cx, cy);
+        }
+
+        // --- CALENDAR ---
+        renderCalendar() {
+          const grid = document.getElementById("calendar-days");
+          grid.innerHTML = "";
+          const y = this.calendarDate.getFullYear();
+          const m = this.calendarDate.getMonth();
+
+          const monthNames = [
+            "يناير",
+            "فبراير",
+            "مارس",
+            "أبريل",
+            "مايو",
+            "يونيو",
+            "يوليو",
+            "أغسطس",
+            "سبتمبر",
+            "أكتوبر",
+            "نوفمبر",
+            "ديسمبر",
+          ];
+          document.getElementById("calendar-month-year").innerText =
+            `${monthNames[m]} ${y}`;
+
+          const firstDay = new Date(y, m, 1).getDay();
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+          const examDates = EXAMS_DATA.map((e) => new Date(e.date));
+
+          for (let i = 0; i < firstDay; i++) {
+            grid.innerHTML += `<div class="cal-day empty"></div>`;
+          }
+
+          const today = new Date();
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const current = new Date(y, m, d);
+            let classes = "cal-day";
+
+            if (current.toDateString() === today.toDateString())
+              classes += " today";
+
+            const isExam = examDates.some(
+              (ed) => ed.toDateString() === current.toDateString(),
+            );
+            if (isExam) classes += " exam";
+
+            grid.innerHTML += `<div class="${classes}">${d}</div>`;
+          }
+
+          document.getElementById("prev-month").onclick = () => {
+            this.calendarDate.setMonth(m - 1);
+            this.renderCalendar();
+          };
+          document.getElementById("next-month").onclick = () => {
+            this.calendarDate.setMonth(m + 1);
+            this.renderCalendar();
+          };
+        }
+
+        // --- ACHIEVEMENTS ---
+        checkAchievements() {
+          const stats = appStore.getStats();
+          const unlocked = appStore.state.achievements;
+          let newUnlock = false;
+
+          ACHIEVEMENTS_DATA.forEach((ach) => {
+            if (!unlocked.includes(ach.id)) {
+              let win = false;
+              if (typeof ach.req === "number" && stats.done >= ach.req)
+                win = true;
+              if (ach.req === "subject") {
+                for (let key in stats.subjectStats) {
+                  if (stats.subjectStats[key].pct === 100) {
+                    win = true;
+                    break;
+                  }
+                }
+              }
+
+              if (win) {
+                unlocked.push(ach.id);
+                newUnlock = true;
+                UI.toast(`إنجاز جديد: ${ach.title} ${ach.icon}`);
+              }
+            }
+          });
+
+          if (newUnlock) {
+            appStore.save();
+            this.renderAchievements();
+          }
+        }
+
+        renderAchievements() {
+          const container = document.getElementById("achievements-container");
+          container.innerHTML = "";
+          const unlocked = appStore.state.achievements;
+
+          ACHIEVEMENTS_DATA.forEach((ach) => {
+            const isUnl = unlocked.includes(ach.id);
+            container.innerHTML += `
+                        <div class="badge-card ${isUnl ? "unlocked" : ""}">
+                            <div class="badge-icon">${ach.icon}</div>
+                            <div class="badge-title">${ach.title}</div>
+                            <div class="text-sm text-muted mt-2">${ach.desc}</div>
+                        </div>
+                    `;
+          });
+        }
+
+        // --- SETTINGS & BACKUP ---
+        initSettings() {
+          document
+            .getElementById("btn-export")
+            .addEventListener("click", () => {
+              const dataStr =
+                "data:text/json;charset=utf-8," +
+                encodeURIComponent(JSON.stringify(appStore.state));
+              const dl = document.createElement("a");
+              dl.setAttribute("href", dataStr);
+              dl.setAttribute("download", "thanaweya_backup.json");
+              dl.click();
+            });
+
+          document
+            .getElementById("btn-import")
+            .addEventListener("change", (e) => {
+              const file = e.target.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                try {
+                  const data = JSON.parse(e.target.result);
+                  appStore.state = data;
+                  appStore.save();
+                  UI.toast("تم استيراد البيانات بنجاح! سيتم تحديث الصفحة.");
+                  setTimeout(() => location.reload(), 1500);
+                } catch (err) {
+                  UI.toast("ملف غير صالح", "error");
+                }
+              };
+              reader.readAsText(file);
+            });
+
+          document.getElementById("btn-reset").addEventListener("click", () => {
+            if (
+              confirm(
+                "هل أنت متأكد تماماً من رغبتك في مسح كل بياناتك؟ لا يمكن التراجع عن هذا الإجراء!",
+              )
+            ) {
+              localStorage.removeItem(appStore.key);
+              location.reload();
+            }
+          });
+        }
+      }
+
+      // Boot
+      document.addEventListener("DOMContentLoaded", () => {
+        window.app = new App();
+      });
+    </script>
+  </body>
+</html>
